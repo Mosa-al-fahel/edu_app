@@ -1,28 +1,25 @@
+import 'package:edu_app/core/router/router.dart';
+import 'package:edu_app/core/router/routs.dart';
 import 'package:flutter/material.dart';
 
 void main() {
-  runApp(const MyApp());
+  runApp(MyApp(router:AppRouter()));
 }
 
 class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+  const MyApp({super.key , required this.router});
+  final AppRouter router;
 
-  // This widget is the root of your application.
-  @override
+   @override
   Widget build(BuildContext context) {
+
     return MaterialApp(
-      title: 'Flutter Demo',
-      home: const MyHomePage(title: 'Flutter Demo Home Page'),
+      title: 'Flutter',
+     initialRoute: AppRouts.homePage,
+     onGenerateRoute: router.getRouts,
     );
   }
 }
 
-class MyHomePage extends StatelessWidget {
-  final String title;
-  const MyHomePage({super.key, required this.title});
-  @override
-  Widget build(BuildContext context) {
-  return  Text(title);
-  }
 
-}
+ 
