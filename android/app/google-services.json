@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "682505638787",
+    "project_id": "edu-project-ba7c4",
+    "storage_bucket": "edu-project-ba7c4.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:682505638787:android:244b375f9247a2651c5cb6",
+        "android_client_info": {
+          "package_name": "com.example.edu_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDymoCz57K84nt7UW4Ihe0ZrGLLVlBc-RA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
