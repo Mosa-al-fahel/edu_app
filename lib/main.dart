@@ -2,7 +2,7 @@ import 'package:edu_app/core/di/dependency_injection.dart';
 import 'package:edu_app/core/router/router.dart';
 import 'package:edu_app/core/router/routs.dart';
 import 'package:edu_app/features/chat_helper/data/model/messages_model.dart';
- import 'package:edu_app/firebase_options.dart';
+import 'package:edu_app/firebase_options.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -30,6 +30,7 @@ class MyApp extends StatelessWidget {
       minTextAdapt: true,
       designSize: Size(375, 812),
       builder: (context, child) => MaterialApp(
+        
         debugShowCheckedModeBanner: false,
         initialRoute: AppRouts.chatHelper,
         onGenerateRoute: router.getRouts,

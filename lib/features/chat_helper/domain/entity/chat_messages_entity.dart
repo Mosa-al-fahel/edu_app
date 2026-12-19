@@ -1,6 +1,6 @@
-import 'package:dio/dio.dart';
+ 
 
-enum ResponseStatus { sending, send, failed }
+ 
 
 class ChatMessagesEntity {
   final String? prompt;
@@ -8,7 +8,7 @@ class ChatMessagesEntity {
   final DateTime? date;
    
   ChatMessagesEntity({this.prompt, this.aiResponse, this.date });
-  ChatMessagesEntity copyWith(String? aiResponse, Response? status) {
+  ChatMessagesEntity copyWith(String? aiResponse ) {
     return ChatMessagesEntity(
       prompt: prompt,
       aiResponse:    aiResponse ??this.aiResponse,

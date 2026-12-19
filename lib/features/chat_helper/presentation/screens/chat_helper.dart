@@ -4,6 +4,7 @@ import 'package:edu_app/features/chat_helper/presentation/cubit/chat_helper_cubi
 import 'package:edu_app/features/chat_helper/presentation/widgets/bloc_builder/chat_helper_bloc_builder.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class ChatHelper extends StatelessWidget {
   const ChatHelper({super.key});
@@ -12,9 +13,10 @@ class ChatHelper extends StatelessWidget {
   Widget build(BuildContext context) {
     final cubit = context.read<ChatHelperCubit>();
     return Scaffold(
+      backgroundColor: Colors.white,
       body: Center(
         child: Padding(
-          padding: EdgeInsets.symmetric(horizontal: 6),
+          padding: EdgeInsets.symmetric(horizontal: 6.w),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.end,
             children: [
@@ -23,7 +25,7 @@ class ChatHelper extends StatelessWidget {
                 key: cubit.formkey,
                 child: SendPromptEngine(
                   hint: 'send a prompt',
-                  method: ()=> cubit.sendpromptToHelp(),
+                  method: () => cubit.sendpromptToHelp(),
                   textEditingController: cubit.textEditingController,
                 ),
               ),

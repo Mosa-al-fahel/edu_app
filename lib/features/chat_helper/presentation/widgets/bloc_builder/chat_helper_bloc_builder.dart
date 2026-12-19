@@ -21,9 +21,13 @@ class ChatHelperBlocBuilder extends StatelessWidget {
         if (state is ChatHelperSuccess) {
           return Expanded(
             child: ListView.builder(
+              reverse: true,
+              controller: context.read<ChatHelperCubit>().listsScrollController,
               itemCount: state.aiResponse.length,
-              itemBuilder: ((context, index) =>
-                  buildMessageItem(state.aiResponse[index])),
+              itemBuilder: ((context, index) {
+                final List reversed = state.aiResponse.reversed.toList();
+                return buildMessageItem(reversed[index]);
+              }),
             ),
           );
         }
