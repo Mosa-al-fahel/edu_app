@@ -11,23 +11,33 @@ class ChatHelperBlocBuilder extends StatelessWidget {
     return BlocBuilder<ChatHelperCubit, ChatHelperState>(
       builder: ((context, state) {
         if (state is ChatHelperLoading) {
-          return Center(child: CircularProgressIndicator());
+          return Center(
+            child: Text(
+              "loading your chat history",
+              style: TextStyle(color: Colors.black),
+            ),
+          );
         }
         if (state is ChatHelperSuccess) {
           return Expanded(
             child: ListView.builder(
-              reverse: true,
               itemCount: state.aiResponse.length,
-              itemBuilder: ((context, index) => TextsBubbles(
-                amISender: false,
-                text: state.aiResponse[index],
-              )),
+              itemBuilder: ((context, index) =>
+                  buildMessageItem(state.aiResponse[index])),
+            ),
+          );
+        }
+        if (state is ChatHelperEmpty) {
+          return Center(
+            child: Text(
+              "start a creative conversation",
+              style: TextStyle(color: Colors.black),
             ),
           );
         } else {
           return Center(
             child: Text(
-              "state.aiResponse.toString()",
+              "no state emited",
               style: TextStyle(color: Colors.black),
             ),
           );

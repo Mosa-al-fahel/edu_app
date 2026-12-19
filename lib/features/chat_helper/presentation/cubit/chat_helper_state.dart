@@ -11,9 +11,16 @@ final class ChatHelperInitial extends ChatHelperState {}
 
 final class ChatHelperLoading extends ChatHelperState {}
 
+final class ChatHelperEmpty extends ChatHelperState {}
+
 final class ChatHelperSuccess extends ChatHelperState {
-  final List<String> aiResponse;
+  final List<ChatMessagesEntity> aiResponse;
   const ChatHelperSuccess(this.aiResponse);
+  @override
+  List<Object> get props => [aiResponse];
 }
 
-final class ChatHelperFailed extends ChatHelperState {}
+final class ChatHelperFailed extends ChatHelperState {
+  final String failureMessage;
+  const ChatHelperFailed(this.failureMessage);
+}

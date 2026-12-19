@@ -1,15 +1,22 @@
 import 'package:edu_app/core/di/dependency_injection.dart';
 import 'package:edu_app/core/router/router.dart';
 import 'package:edu_app/core/router/routs.dart';
-import 'package:edu_app/firebase_options.dart';
+import 'package:edu_app/features/chat_helper/data/model/messages_model.dart';
+ import 'package:edu_app/firebase_options.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:hive_ce_flutter/hive_ce_flutter.dart';
 
+ 
 void main() async {
-  configureDependencies();
   WidgetsFlutterBinding.ensureInitialized();
-  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+  configureDependencies();
 
+  await Hive.initFlutter();
+  Hive.registerAdapter(ChatTurnAdapter());
+
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   runApp(MyApp(router: AppRouter()));
 }
 
@@ -19,11 +26,14 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      title: 'Flutter',
-      initialRoute: AppRouts.chatHelper,
-      onGenerateRoute: router.getRouts,
+    return ScreenUtilInit(
+      minTextAdapt: true,
+      designSize: Size(375, 812),
+      builder: (context, child) => MaterialApp(
+        debugShowCheckedModeBanner: false,
+        initialRoute: AppRouts.chatHelper,
+        onGenerateRoute: router.getRouts,
+      ),
     );
   }
 }

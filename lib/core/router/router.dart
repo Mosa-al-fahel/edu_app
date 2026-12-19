@@ -1,7 +1,5 @@
+import 'package:edu_app/core/di/dependency_injection.dart';
 import 'package:edu_app/core/router/routs.dart';
-import 'package:edu_app/core/services/gemini/gemini_ai.dart';
-import 'package:edu_app/features/chat_helper/data/repository/chat_repo_imp.dart';
-import 'package:edu_app/features/chat_helper/domain/usecase/send_prompt_for_help_usecase.dart';
 import 'package:edu_app/features/chat_helper/presentation/cubit/chat_helper_cubit.dart';
 import 'package:edu_app/features/chat_helper/presentation/screens/chat_helper.dart';
 import 'package:edu_app/homepage.dart';
@@ -15,12 +13,13 @@ class AppRouter {
         return MaterialPageRoute(builder: ((context) => MyHomePage(title: "")));
       case AppRouts.chatHelper:
         return MaterialPageRoute(
-          builder: ((context) => BlocProvider(
-            create: (context) => ChatHelperCubit(
-              SendPromptForHelpUseCase(ChatRepoImp(GeminiAi())),
-            ),
-            child: ChatHelper(),
-          )),
+          builder: (context) => BlocProvider(
+            lazy: false,
+            create: (context) {
+              return dI<ChatHelperCubit>()..getChatHistory();
+            },
+            child: const ChatHelper(), // تأكد من وجود child
+          ),
         );
       default:
         return MaterialPageRoute(

@@ -1,0 +1,26 @@
+import 'package:hive_ce_flutter/hive_flutter.dart';
+
+class HiveServices<T> {
+  Future<Box<T>> initialBox(String boxName) async {
+    if (Hive.isBoxOpen(boxName)) {
+      return Hive.box(boxName);
+    } else {
+      return await Hive.openBox(boxName);
+    }
+  }
+
+  Future<List<T>> getElements(String boxName) async {
+    final box = await initialBox(boxName);
+    return box.values.toList();
+  }
+
+  Future<void> storeListElements(String boxName, List<T> elements) async {
+    final box = await initialBox(boxName);
+    await box.addAll(elements);
+  }
+
+  Future<void> storeElement(String boxName, T element) async {
+    final box = await initialBox(boxName);
+    await box.add(element);
+  }
+}
