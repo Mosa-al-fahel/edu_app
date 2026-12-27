@@ -8,5 +8,25 @@ class SendPromptForHelpUseCase {
   Future<ResponseResult<ChatMessagesEntity>> sendPeomptForHelp(
     String promptText,
     String systemInstructions,
-  ) async => await _chatRepo.sendPromptToChat(promptText, systemInstructions);
+  ) async {
+    final response = await _chatRepo.sendPromptToChat(
+      promptText,
+      systemInstructions,
+    );
+    final messageEntity = ChatMessagesEntity(
+      prompt: promptText,
+      date: DateTime.now(),
+    );
+    switch (response) {
+      case SuccessResult(data: var aiResponse):
+        if (aiResponse.aiResponse != null) {
+          await _chatRepo.cacheMessaege(aiResponse);
+        }
+      case FailureResult(errorMessage: var error):
+        messageEntity.copyWith(error);
+        await _chatRepo.cacheMessaege(messageEntity);
+        break;
+    }
+    return response;
+  }
 }

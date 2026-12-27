@@ -30,7 +30,7 @@ class GeminiAi {
     String? systemInstructions,
   }) async {
     final GenerativeModel aiModel = FirebaseAI.googleAI().generativeModel(
-      model: 'gemini-2.5-flash',
+      model: 'gemini-3.5-flash-lite',
 
       generationConfig: GenerationConfig(
         responseSchema: responseSchema,

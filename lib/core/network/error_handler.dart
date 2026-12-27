@@ -9,7 +9,7 @@ sealed class ResponseResult<R> extends Equatable {
   const factory ResponseResult.failure(String errorMessage) = FailureResult<R>;
   const factory ResponseResult.success(R data) = SuccessResult<R>;
 
-  Object? get data => null;
+  
 }
 
 final class FailureResult<R> extends ResponseResult<R> {
@@ -22,8 +22,7 @@ final class FailureResult<R> extends ResponseResult<R> {
 }
 
 final class SuccessResult<R> extends ResponseResult<R> {
-  @override
-  final R data;
+   final R data;
 
   const SuccessResult(this.data) : super._();
 
@@ -36,6 +35,7 @@ abstract final class ErrorHandler {
     return switch (error) {
       SocketException() => 'Check your network connection.',
       FinishReason() => mapFinishReason(error),
+       
       FirebaseAIException(:final message) =>
         message.isNotEmpty ? message : 'AI service error, plesase try again.',
       FirebaseException(:final message) =>

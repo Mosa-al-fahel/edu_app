@@ -27,18 +27,17 @@ class ChatHelperCubit extends Cubit<ChatHelperState> {
   Future<void> sendpromptToHelp() async {
     _scrollToBottom();
     final String prompt = textEditingController.text;
-    if (prompt.isEmpty) return;
+    if (prompt.trim().isEmpty) return;
     textEditingController.clear();
-    _scrollToBottom();
 
     //show the message instantly in the ui , dont wait the usecase result.
     final ChatMessagesEntity model = ChatMessagesEntity(prompt: prompt);
     _responses = [..._responses, model];
-    final index = _responses.length - 1;
     emit(ChatHelperSuccess([..._responses]));
+    final index = _responses.length - 1;
     final response = await _sendPromptForHelpUseCase.sendPeomptForHelp(
       prompt,
-      'make it short and cleer',
+      'make it short and clear please',
     );
     if (isClosed) return;
 

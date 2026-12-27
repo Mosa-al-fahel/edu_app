@@ -1,5 +1,6 @@
-import 'package:edu_app/core/colors/app_colors.dart';
+import 'package:edu_app/core/themes/colors/app_colors.dart';
 import 'package:edu_app/core/extensions/extensions.dart';
+import 'package:edu_app/core/themes/text_styles.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -43,7 +44,7 @@ class SendPromptEngine extends StatelessWidget {
               ),
               fillColor: AppColors.greyFillColor,
               hintText: hint,
-              hintStyle: TextStyle(color: AppColors.lighgrey, fontSize: 16.sp),
+              hintStyle: TextStyles.hintTextStyle,
               filled: true,
             ),
           ),
