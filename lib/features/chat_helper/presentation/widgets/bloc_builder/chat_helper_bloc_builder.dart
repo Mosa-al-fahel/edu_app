@@ -1,6 +1,6 @@
+import 'package:edu_app/core/widgets/text_buddle.dart';
 import 'package:edu_app/features/chat_helper/presentation/cubit/chat_helper_cubit.dart';
-import 'package:edu_app/features/chat_helper/presentation/widgets/texts_bubbles.dart';
-import 'package:flutter/material.dart';
+ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class ChatHelperBlocBuilder extends StatelessWidget {
@@ -18,7 +18,7 @@ class ChatHelperBlocBuilder extends StatelessWidget {
             ),
           );
         }
-        if (state is ChatHelperSuccess) {
+        if (state is ChatHelperSuccess ) {
           return Expanded(
             child: ListView.builder(
               reverse: true,

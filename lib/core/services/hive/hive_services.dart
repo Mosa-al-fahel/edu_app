@@ -1,7 +1,6 @@
 import 'package:hive_ce_flutter/hive_flutter.dart';
 
 class HiveServices<T> {
-  
   Future<Box<T>> initialBox(String boxName) async {
     if (Hive.isBoxOpen(boxName)) {
       return Hive.box(boxName);
@@ -23,6 +22,16 @@ class HiveServices<T> {
   Future<void> storeElement(String boxName, T element) async {
     final box = await initialBox(boxName);
     await box.add(element);
+  }
+
+  Future<void> putElement(String boxName, String elementKey, T element) async {
+    final box = await initialBox(boxName);
+    await box.put(elementKey, element);
+  }
+
+  Future<void> deleteElement(String boxName, String elementKey) async {
+    final box = await initialBox(boxName);
+    await box.delete(elementKey);
   }
 
   Future<void> clearBox(String boxName) async {

@@ -3,7 +3,7 @@ import 'package:hive_ce_flutter/hive_flutter.dart';
 
 class ChatTurnAdapter extends TypeAdapter<ChatMessagesEntity> {
   @override
-  final int typeId = 0; // تأكد أنه غير مكرر في المشروع
+  final int typeId = 0; 
 
   @override
   ChatMessagesEntity read(BinaryReader reader) {
