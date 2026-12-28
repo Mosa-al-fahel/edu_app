@@ -1,4 +1,5 @@
 import 'package:edu_app/core/extensions/extensions.dart';
+import 'package:edu_app/core/router/routs.dart';
 import 'package:edu_app/core/themes/colors/app_colors.dart';
 import 'package:edu_app/core/themes/text_styles.dart';
 import 'package:edu_app/features/courses/domain/entity/course_entity.dart';
@@ -69,16 +70,23 @@ class _CoursesScreenState extends State<CoursesScreen> {
             ),
             SizedBox(height: 20.h),
             if (visible.isEmpty)
-                Padding(
+              Padding(
                 padding: EdgeInsets.symmetric(vertical: 40, horizontal: 40),
                 child: Text(
                   'No courses yet',
                   textAlign: TextAlign.center,
-                  style:TextStyles.lightGreyFont16Small
+                  style: TextStyles.lightGreyFont16Small,
                 ),
               ),
             for (final course in visible) ...[
-              CourseCard(course: course, onTap: () => widget.callBack!(course)),
+              CourseCard(
+                course: course,
+                onTap: () => Navigator.pushNamed(
+                  context,
+                  AppRouts.courseDetails,
+                  arguments: course,
+                ),
+              ),
               SizedBox(height: 14.h),
             ],
           ],

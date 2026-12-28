@@ -14,6 +14,7 @@ class TextStyles {
     fontWeight: FontWeight.w500,
   );
   static TextStyle whitefont15small = TextStyle(
+    fontSize: 15.sp,
     color: Colors.white,
     fontWeight: FontWeight.w400,
   );
@@ -63,5 +64,34 @@ class TextStyles {
     fontSize: 13.sp,
     color: Colors.white,
     fontWeight: FontWeight.w400,
+  );
+  static TextStyle primaryFont13Medum = TextStyle(
+    color: AppColors.primaryColor,
+    fontSize: 13,
+    fontWeight: FontWeight.w600,
+  );
+  static TextStyle whiteFont17Bold = TextStyle(
+     color: Colors.white,
+                  fontSize: 16,
+                  fontWeight: FontWeight.w700,
+
+  );
+  static TextStyle inkFont21Bold = TextStyle(
+     color: AppColors.ink,
+            fontSize: 20,
+            fontWeight: FontWeight.w700,
+
+  );
+   static TextStyle bodyTextsFont15 = TextStyle(
+      color: AppColors.bodyTextsColor,
+          fontSize: 16.sp,
+          height: 1.6.h,
+
+  );
+   static TextStyle inkFont15Bold = TextStyle(
+     color: AppColors.ink,
+            fontSize: 15.sp,
+            fontWeight: FontWeight.w700,
+
   );
 }
