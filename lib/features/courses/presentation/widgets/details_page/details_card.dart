@@ -1,4 +1,3 @@
-import 'dart:ui';
 
 import 'package:edu_app/core/themes/colors/app_colors.dart';
 import 'package:edu_app/core/themes/text_styles.dart';

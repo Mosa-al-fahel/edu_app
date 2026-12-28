@@ -20,7 +20,7 @@ class CoursesCubit extends Cubit<CoursesState> {
   final GenerateCourseUseCase _generateCourseUseCase;
   final GetCoursesChatUseCase _getCoursesChatUseCase;
   List<ChatMessagesEntity> _chatMessages = [];
-  List<CourseEntity> _courses = [];
+  final List<CourseEntity> _courses = [];
    final TextEditingController textEditingController = TextEditingController();
   Future<void> loadCourses() async {
     final response = await _getCoursesUsecase();

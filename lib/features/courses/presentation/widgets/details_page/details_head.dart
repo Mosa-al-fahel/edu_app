@@ -34,10 +34,10 @@ class DetailsHead extends StatelessWidget {
         children: [
           if (completed) ...[
             Container(
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+              padding:   EdgeInsets.symmetric(horizontal: 14.w, vertical: 8.h),
               decoration: BoxDecoration(
                 color: AppColors.lightColor,
-                borderRadius: BorderRadius.circular(20),
+                borderRadius: BorderRadius.circular(22.r),
               ),
               child: Row(
                 mainAxisSize: MainAxisSize.min,
