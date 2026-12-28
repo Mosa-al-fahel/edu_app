@@ -11,4 +11,9 @@ class AppColors {
   static const Color lighgrey = Color.fromARGB(255, 177, 177, 177);
   static const Color lightergrey = Color.fromARGB(255, 216, 216, 216);
   static const Color lightestgrey = Color.fromARGB(255, 231, 231, 231);
+  static const Color ink = Color(0xFF2B1D23);
+  static const Color backGroudRedSlight =   Color(0xFFFFFAFB);
+  static const Color bodyTextsColor=  Color(0xFF6A5A61);
+
+
 }
