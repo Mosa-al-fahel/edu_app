@@ -2,6 +2,7 @@ import 'package:bloc/bloc.dart';
 import 'package:edu_app/core/network/error_handler.dart';
 import 'package:edu_app/features/chat_helper/domain/entity/chat_messages_entity.dart';
 import 'package:edu_app/features/courses/domain/entity/course_entity.dart';
+import 'package:edu_app/features/courses/domain/usacases/delete_course_use_case.dart';
 import 'package:edu_app/features/courses/domain/usacases/generate_course_use_case.dart';
 import 'package:edu_app/features/courses/domain/usacases/get_courses_chat_use_case.dart';
 import 'package:edu_app/features/courses/domain/usacases/get_courses_usecase.dart';
@@ -15,17 +16,20 @@ class CoursesCubit extends Cubit<CoursesState> {
     this._getCoursesUsecase,
     this._generateCourseUseCase,
     this._getCoursesChatUseCase,
+    this._deleteCourseUseCase,
   ) : super(CoursesState());
   final GetCoursesUsecase _getCoursesUsecase;
   final GenerateCourseUseCase _generateCourseUseCase;
   final GetCoursesChatUseCase _getCoursesChatUseCase;
+  final DeleteCourseUseCase _deleteCourseUseCase;
   List<ChatMessagesEntity> _chatMessages = [];
-  final List<CourseEntity> _courses = [];
-   final TextEditingController textEditingController = TextEditingController();
+    List<CourseEntity> _courses = [];
+  final TextEditingController textEditingController = TextEditingController();
   Future<void> loadCourses() async {
     final response = await _getCoursesUsecase();
     switch (response) {
       case SuccessResult(data: var courses):
+        _courses = courses;
         emit(
           state.copyWith(
             coursesState: CoursesStates.success,
@@ -65,9 +69,6 @@ class CoursesCubit extends Cubit<CoursesState> {
             storedCourses: [..._courses, data],
           ),
         );
-        debugPrint(
-          'cubit ${identityHashCode(this)} courses: ${state.storedCourses.length}',
-        );
 
       case FailureResult(errorMessage: var errorMessage):
         _chatMessages[index] = message.copyWith(errorMessage);
@@ -94,6 +95,28 @@ class CoursesCubit extends Cubit<CoursesState> {
           state.copyWith(
             chatState: CoursesStates.failed,
             chatError: errorMessage,
+          ),
+        );
+    }
+  }
+
+  Future<void> deleteCourse(String courseName) async {
+    emit(state.copyWith(coursesState: CoursesStates.loading));
+    final response = await _deleteCourseUseCase(courseName);
+    switch (response) {
+      case SuccessResult():
+        _courses.removeWhere((c) => c.name == courseName);
+        emit(
+          state.copyWith(
+            coursesState: CoursesStates.success,
+            storedCourses: _courses,
+          ),
+        );
+      case FailureResult(errorMessage: var error):
+        emit(
+          state.copyWith(
+            coursesState: CoursesStates.failed,
+            coursesError: error,
           ),
         );
     }

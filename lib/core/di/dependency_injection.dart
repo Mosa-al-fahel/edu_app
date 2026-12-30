@@ -12,6 +12,7 @@ import 'package:edu_app/features/courses/data/sources/local/course_local_data_so
 import 'package:edu_app/features/courses/data/sources/local/messages_local_data_source.dart';
 import 'package:edu_app/features/courses/data/sources/remote/courses_remote_data_source.dart';
 import 'package:edu_app/features/courses/domain/entity/course_entity.dart';
+import 'package:edu_app/features/courses/domain/usacases/delete_course_use_case.dart';
 import 'package:edu_app/features/courses/domain/usacases/generate_course_use_case.dart';
 import 'package:edu_app/features/courses/domain/usacases/get_courses_chat_use_case.dart';
 import 'package:edu_app/features/courses/domain/usacases/get_courses_usecase.dart';
@@ -78,12 +79,15 @@ void configureDependencies() {
   dI.registerLazySingleton<GenerateCourseUseCase>(
     () => GenerateCourseUseCase(dI<CoursesRepoImp>()),
   );
+  dI.registerLazySingleton<DeleteCourseUseCase>(
+    () => DeleteCourseUseCase(dI<CoursesRepoImp>()),
+  );
   dI.registerFactory<CoursesCubit>(
     () => CoursesCubit(
       dI<GetCoursesUsecase>(),
       dI<GenerateCourseUseCase>(),
       dI<GetCoursesChatUseCase>(),
-    ) 
+      dI<DeleteCourseUseCase>(),
+    ),
   );
-  
 }

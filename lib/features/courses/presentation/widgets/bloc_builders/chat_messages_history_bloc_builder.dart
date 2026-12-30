@@ -17,8 +17,7 @@ class ChatMessagesHistoryBlocBuilder extends StatelessWidget {
           case CoursesStates.loading:
             return Text('loading your old messages ...');
           case CoursesStates.success:
-debugPrint('ui ${identityHashCode(context.read<CoursesCubit>())} '
-    '${state.coursesState} ${state.storedCourses.length}');
+ 
             return Expanded(
               child: ListView.builder(
                 reverse: true,

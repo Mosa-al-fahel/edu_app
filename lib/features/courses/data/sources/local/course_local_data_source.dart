@@ -13,4 +13,13 @@ class CoursesLocalDataSource {
   Future<void> saveCourse(CourseEntity element) async {
     await _hiveServices.putElement(boxName, element.name!, element);
   }
+
+  Future<String> getElement(String elementKey) async {
+    final course = await _hiveServices.getElement(boxName, elementKey);
+    return course?.name ?? "";
+  }
+
+  Future<void> deleteElement(String elementKey) async {
+    await _hiveServices.deleteElement(boxName, elementKey);
+  }
 }
