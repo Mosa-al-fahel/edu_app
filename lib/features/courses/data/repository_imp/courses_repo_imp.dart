@@ -23,8 +23,13 @@ class CoursesRepoImp extends CoursesRepository {
       final CourseModel aiResponse = await _coursesRemoteDataSource
           .getGeneratedCourses(promptText);
       final CourseEntity pureCourseEntity = aiResponse.toEntity();
-      print(aiResponse);
-      return ResponseResult.success(pureCourseEntity);
+      final verified = await _courseLocalDataSource.getElement(
+        aiResponse.name ?? "",
+      );
+      if (aiResponse.name != verified) {
+        return ResponseResult.success(pureCourseEntity);
+      }
+      return ResponseResult.failure('you have this course already');
     } catch (error) {
       return ResponseResult.failure(ErrorHandler.handleError(error));
     }
@@ -73,6 +78,16 @@ class CoursesRepoImp extends CoursesRepository {
   Future<ResponseResult<void>> saveCourse(CourseEntity courseEntity) async {
     try {
       await _courseLocalDataSource.saveCourse(courseEntity);
+      return ResponseResult.success(null);
+    } catch (error) {
+      return ResponseResult.failure(ErrorHandler.handleError(error));
+    }
+  }
+
+  @override
+  Future<ResponseResult<void>> deleteCourse(String courseName) async {
+    try {
+      await _courseLocalDataSource.deleteElement(courseName);
       return ResponseResult.success(null);
     } catch (error) {
       return ResponseResult.failure(ErrorHandler.handleError(error));

@@ -9,19 +9,18 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:hive_ce_flutter/hive_ce_flutter.dart';
-
+ 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   configureDependencies();
   await Hive.initFlutter();
   Hive.registerAdapter(ChatTurnAdapter());
   Hive.registerAdapter(CourseEntityAdapter());
-    Hive.registerAdapter(LessonEntityAdapter());
-
+  Hive.registerAdapter(LessonEntityAdapter());
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   runApp(MyApp(router: AppRouter()));
 }
-
+  
 class MyApp extends StatelessWidget {
   const MyApp({super.key, required this.router});
   final AppRouter router;
@@ -34,7 +33,7 @@ class MyApp extends StatelessWidget {
         debugShowCheckedModeBanner: false,
         initialRoute: AppRouts.courses,
         onGenerateRoute: router.getRouts,
-      ),
+      )
     );
   }
 }

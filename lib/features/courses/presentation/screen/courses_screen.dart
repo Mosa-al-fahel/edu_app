@@ -3,9 +3,12 @@ import 'package:edu_app/core/router/routs.dart';
 import 'package:edu_app/core/themes/colors/app_colors.dart';
 import 'package:edu_app/core/themes/text_styles.dart';
 import 'package:edu_app/features/courses/domain/entity/course_entity.dart';
+import 'package:edu_app/features/courses/presentation/cubit/courses_cubit.dart';
+import 'package:edu_app/features/courses/presentation/widgets/bloc_builders/stored_courses_bloc_builder.dart';
 import 'package:edu_app/features/courses/presentation/widgets/course_card.dart';
 import 'package:edu_app/features/courses/presentation/widgets/course_progress_indicator.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class CoursesScreen extends StatefulWidget {
@@ -30,7 +33,7 @@ class _CoursesScreenState extends State<CoursesScreen> {
     return Scaffold(
       backgroundColor: Colors.white,
       body: SafeArea(
-        child: ListView(
+        child:StoredCoursesBlocListener(child:  ListView(
           padding: EdgeInsets.symmetric(horizontal: 15.w, vertical: 10.h),
           children: [
             Row(
@@ -85,12 +88,13 @@ class _CoursesScreenState extends State<CoursesScreen> {
                   context,
                   AppRouts.courseDetails,
                   arguments: course,
-                ),
+                  
+                ), onDelete: ()=> context.read<CoursesCubit>().deleteCourse(course.name!),
               ),
               SizedBox(height: 14.h),
             ],
-          ],
-        ),
+           ],
+        ))
       ),
     );
   }

@@ -8,7 +8,7 @@ class GenerateCourseUseCase {
   Future<ResponseResult<CourseEntity>> call(String promptText) async {
     final response = await _coursesRepository.generateCourse(promptText);
     switch (response) {
-      case SuccessResult(data: var data):
+      case SuccessResult(data: var data):  
         await _coursesRepository.saveCourse(data);
         await _coursesRepository.saveMessages(
           promptText,
