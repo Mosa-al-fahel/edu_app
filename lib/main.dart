@@ -31,7 +31,7 @@ class MyApp extends StatelessWidget {
       designSize: Size(375, 812),
       builder: (context, child) => MaterialApp(
         debugShowCheckedModeBanner: false,
-        initialRoute: AppRouts.chatHelper,
+        initialRoute: AppRouts.courses,
         onGenerateRoute: router.getRouts,
       )
     );
