@@ -87,7 +87,7 @@ class _CoursesScreenState extends State<CoursesScreen> {
                 onTap: () => Navigator.pushNamed(
                   context,
                   AppRouts.courseDetails,
-                  arguments: course,
+                  arguments: {'course':course, 'cubit':context.read<CoursesCubit>()},
                   
                 ), onDelete: ()=> context.read<CoursesCubit>().deleteCourse(course.name!),
               ),

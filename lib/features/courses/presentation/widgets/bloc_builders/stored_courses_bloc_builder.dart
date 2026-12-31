@@ -48,9 +48,9 @@ class StoredCoursesBlocListener extends StatelessWidget {
 void _showLoading(BuildContext context) {
   final route = DialogRoute<void>(
     context: context,
-    barrierDismissible: false, // لا يغلق بالضغط على الشاشة
+    barrierDismissible: false,  
     builder: (_) => const PopScope(
-      canPop: false, // لا يغلق بزر الرجوع
+      canPop: false, 
       child: Center(child: CircularProgressIndicator()),
     ),
   );

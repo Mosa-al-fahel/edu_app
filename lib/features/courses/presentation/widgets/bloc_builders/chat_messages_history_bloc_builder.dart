@@ -1,23 +1,24 @@
+import 'package:edu_app/core/themes/text_styles.dart';
 import 'package:edu_app/core/widgets/text_buddle.dart';
 
 import 'package:edu_app/features/courses/presentation/cubit/courses_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class ChatMessagesHistoryBlocBuilder extends StatelessWidget {
   const ChatMessagesHistoryBlocBuilder({super.key});
-// في generateCourse بعد الـ emit
-
 
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<CoursesCubit, CoursesState>(
       builder: (context, state) {
+        
         switch (state.chatState) {
+          
           case CoursesStates.loading:
             return Text('loading your old messages ...');
           case CoursesStates.success:
- 
             return Expanded(
               child: ListView.builder(
                 reverse: true,
@@ -29,11 +30,18 @@ class ChatMessagesHistoryBlocBuilder extends StatelessWidget {
                 }),
               ),
             );
+          case CoursesStates.empty:
+            return Padding(
+              padding: EdgeInsets.only(bottom: 15.h),
+              child: Text(
+                'pick a course to generate',
+                style: TextStyles.bodyTextsFont15,
+              ),
+            );
           case CoursesStates.failed:
             return Text(state.chatError ?? "something went wrong");
           case CoursesStates.initial:
-          default:
-            return SizedBox.shrink();
+          return SizedBox.shrink();
         }
       },
     );

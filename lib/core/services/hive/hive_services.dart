@@ -26,11 +26,19 @@ class HiveServices<T> {
 
   Future<void> putElement(String boxName, String elementKey, T element) async {
     final box = await initialBox(boxName);
+
     await box.put(elementKey, element);
+    print(
+      " here is the box values ${box.values.toList()} +++++++++++++++++++++xxxxxxxxxxxxxxxxxxxxxxx++++++ ${box.values.length} ",
+    );
   }
+
   Future<T?> getElement(String boxName, String elementKey) async {
     final box = await initialBox(boxName);
-    return box.get(elementKey)  ;
+    print(
+      " here is the box values ${box.values.toList()}  ${box.values.length} ",
+    );
+    return box.get(elementKey);
   }
 
   Future<void> deleteElement(String boxName, String elementKey) async {

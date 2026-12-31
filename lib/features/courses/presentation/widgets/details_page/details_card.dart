@@ -1,4 +1,3 @@
-
 import 'package:edu_app/core/themes/colors/app_colors.dart';
 import 'package:edu_app/core/themes/text_styles.dart';
 import 'package:edu_app/features/courses/domain/entity/course_entity.dart';
@@ -13,11 +12,13 @@ class LessonTile extends StatefulWidget {
     required this.lesson,
     required this.number,
     required this.isLast,
+    this.onpressed,
   });
 
   final LessonEntity lesson;
   final int number;
   final bool isLast;
+  final void Function()? onpressed;
 
   @override
   State<LessonTile> createState() => _LessonTileState();
@@ -101,9 +102,11 @@ class _LessonTileState extends State<LessonTile> {
                         children: [
                           Text(
                             widget.lesson.title ?? 'Lesson ${widget.number}',
-                            style:  TextStyles.lightGreyFont16Small.copyWith(fontWeight: FontWeight.w600)
+                            style: TextStyles.lightGreyFont16Small.copyWith(
+                              fontWeight: FontWeight.w600,
+                            ),
                           ),
-                           SizedBox(height: 6.h),
+                          SizedBox(height: 6.h),
                           Text(
                             _done ? 'Completed' : 'Not completed yet',
                             style: TextStyle(
@@ -124,7 +127,6 @@ class _LessonTileState extends State<LessonTile> {
                         turns: _expanded ? 0.5 : 0,
                         duration: const Duration(milliseconds: 200),
                         child: Icon(
-                          
                           Icons.keyboard_arrow_down_rounded,
                           color: AppColors.primaryColor,
                         ),
@@ -150,17 +152,30 @@ class _LessonTileState extends State<LessonTile> {
         if (_article.isNotEmpty)
           Text(
             _article,
-            style: TextStyles.bodyTextsFont15.copyWith(fontSize: 17.sp)
+            style: TextStyles.bodyTextsFont15.copyWith(fontSize: 17.sp),
           ),
         if (_links.isNotEmpty) ...[
           SizedBox(height: 20.h),
-            Text(
-            'Links',
-            style:TextStyles.inkFont15Bold
-          ),
+          Text('Links', style: TextStyles.inkFont15Bold),
           SizedBox(height: 6.h),
-          for (final link in _links) _LinkRow(link: link),
+          
+           for (final link in _links) _LinkRow(link: link),
+          
         ],
+        SizedBox(
+            width: double.infinity,
+            child: FilledButton.icon(
+              onPressed: _done ? null : widget.onpressed,
+              icon: Icon(
+                _done ? Icons.check_circle : Icons.check_circle_outline,
+              ),
+              label: Text(_done ? 'Completed' : 'Mark as done'),
+              style: FilledButton.styleFrom(
+                backgroundColor: AppColors.primaryColor,
+                padding: EdgeInsets.symmetric(vertical: 14.h),
+              ),
+            ),
+          ),
       ],
     );
   }
@@ -185,23 +200,18 @@ class _LinkRow extends StatelessWidget {
         padding: const EdgeInsets.symmetric(vertical: 8),
         child: Row(
           children: [
-             Icon(
-              Icons.link_rounded,
-              size: 20.r,
-              color: AppColors.primaryColor,
-            ),
-             SizedBox(width: 10.w
-            ),
+            Icon(Icons.link_rounded, size: 20.r, color: AppColors.primaryColor),
+            SizedBox(width: 10.w),
             Expanded(
               child: Text(
                 link,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: TextStyles.primaryFont13Medum.copyWith(fontSize: 15.sp)
+                style: TextStyles.primaryFont13Medum.copyWith(fontSize: 15.sp),
               ),
             ),
-              SizedBox(width: 10.w),
-              Icon(
+            SizedBox(width: 10.w),
+            Icon(
               Icons.copy_rounded,
               size: 16.r,
               color: AppColors.bodyTextsColor,

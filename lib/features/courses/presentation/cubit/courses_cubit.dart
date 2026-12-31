@@ -6,9 +6,9 @@ import 'package:edu_app/features/courses/domain/usacases/delete_course_use_case.
 import 'package:edu_app/features/courses/domain/usacases/generate_course_use_case.dart';
 import 'package:edu_app/features/courses/domain/usacases/get_courses_chat_use_case.dart';
 import 'package:edu_app/features/courses/domain/usacases/get_courses_usecase.dart';
+import 'package:edu_app/features/courses/domain/usacases/save_course_use_case.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter/material.dart';
-
 part 'courses_state.dart';
 
 class CoursesCubit extends Cubit<CoursesState> {
@@ -17,13 +17,15 @@ class CoursesCubit extends Cubit<CoursesState> {
     this._generateCourseUseCase,
     this._getCoursesChatUseCase,
     this._deleteCourseUseCase,
+    this._saveCourseUseCase,
   ) : super(CoursesState());
   final GetCoursesUsecase _getCoursesUsecase;
   final GenerateCourseUseCase _generateCourseUseCase;
   final GetCoursesChatUseCase _getCoursesChatUseCase;
   final DeleteCourseUseCase _deleteCourseUseCase;
+  final SaveCourseUseCase _saveCourseUseCase;
   List<ChatMessagesEntity> _chatMessages = [];
-    List<CourseEntity> _courses = [];
+  List<CourseEntity> _courses = [];
   final TextEditingController textEditingController = TextEditingController();
   Future<void> loadCourses() async {
     final response = await _getCoursesUsecase();
@@ -56,7 +58,7 @@ class CoursesCubit extends Cubit<CoursesState> {
       _chatMessages = [..._chatMessages, message];
     }
 
-    emit(state.copyWith(chatHistoryMessages: [..._chatMessages]));
+    emit(state.copyWith(chatState: CoursesStates.success ,chatHistoryMessages: [..._chatMessages]));
     final response = await _generateCourseUseCase(prompt);
     final index = _chatMessages.length - 1;
     switch (response) {
@@ -65,7 +67,7 @@ class CoursesCubit extends Cubit<CoursesState> {
         emit(
           state.copyWith(
             promptState: CoursesStates.success,
-            coursesState: CoursesStates.success,
+            chatState: CoursesStates.success,
             storedCourses: [..._courses, data],
           ),
         );
@@ -98,6 +100,37 @@ class CoursesCubit extends Cubit<CoursesState> {
           ),
         );
     }
+  }
+
+  Future<void> markLessonAsDone(CourseEntity course, int lessonNumber) async {
+    final current = state.storedCourses.firstWhere(
+      (c) => c.name == course.name,
+      orElse: () => course,
+    );
+
+    final lessons = (current.lessons ?? [])
+        .map<LessonEntity>(
+          (l) => l.number == lessonNumber ? l.copyWith(episodeDone: true) : l,
+        )
+        .toList();
+    if (lessons.isEmpty) return;
+
+    final done = lessons.where((l) => l.episodeDone ?? false).length;
+    final updated = current.copyWith(
+      lessons: lessons,
+      progress: (done * 100 / lessons.length).round(),
+    );
+
+    final saved = await _saveCourseUseCase(updated);
+    if (isClosed || saved is FailureResult) return;
+
+    emit(
+      state.copyWith(
+        storedCourses: _courses
+            .map((c) => c.name == updated.name ? updated : c)
+            .toList(),
+      ),
+    );
   }
 
   Future<void> deleteCourse(String courseName) async {

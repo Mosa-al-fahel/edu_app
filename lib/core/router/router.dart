@@ -24,10 +24,7 @@ class AppRouter {
         );
       case AppRouts.courses:
         return MaterialPageRoute(
-          
           builder: (context) => BlocProvider(
-            
-            
             create: (context) => dI<CoursesCubit>()..loadChatHistory(),
 
             child: const CoursesEngine(),
@@ -42,9 +39,14 @@ class AppRouter {
           ),
         );
       case AppRouts.courseDetails:
-        final courseTargeted = setting.arguments as CourseEntity;
+        final args = setting.arguments as Map<String, dynamic>;
+        final course = args['course'] as CourseEntity;
+        final cubit = args['cubit'] as CoursesCubit;
         return MaterialPageRoute(
-          builder: (context) => CourseDetailsPage(course: courseTargeted),
+          builder: (context) => BlocProvider.value(
+            value: cubit,
+            child: CourseDetailsPage(course: course),
+          ),
         );
 
       default:
