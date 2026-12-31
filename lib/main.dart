@@ -20,7 +20,7 @@ void main() async {
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   runApp(MyApp(router: AppRouter()));
 }
-  
+
 class MyApp extends StatelessWidget {
   const MyApp({super.key, required this.router});
   final AppRouter router;
@@ -31,7 +31,7 @@ class MyApp extends StatelessWidget {
       designSize: Size(375, 812),
       builder: (context, child) => MaterialApp(
         debugShowCheckedModeBanner: false,
-        initialRoute: AppRouts.courses,
+        initialRoute: AppRouts.chatHelper,
         onGenerateRoute: router.getRouts,
       )
     );

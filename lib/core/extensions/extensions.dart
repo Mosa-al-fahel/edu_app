@@ -6,6 +6,7 @@ extension ControllSpace on Widget {
   SizedBox verticalSpaces(double high) => SizedBox(height: high.h);
   SizedBox horizontalSpaces(double width) => SizedBox(width: width.w);
 }
+
 enum CourseFilter {
   all('All'),
   inProgress('In progress'),
@@ -27,14 +28,10 @@ extension CourseEntityUi on CourseEntity {
   int get completedLessons =>
       lessons?.where((l) => l.episodeDone ?? false).length ?? 0;
 
-  bool get isDone =>
-      courseDone ?? (totalLessons > 0 && completedLessons == totalLessons);
+  bool get isDone => totalLessons > 0 && completedLessons == totalLessons;
 
-  double get progressValue {
-    if (isDone) return 1;
-    if (progress != null) return progress!.clamp(0, 100) / 100;
-    return totalLessons == 0 ? 0 : completedLessons / totalLessons;
-  }
+  double get progressValue =>
+      totalLessons == 0 ? 0 : completedLessons / totalLessons;
 
-  bool get isInProgress => !isDone && progressValue > 0;
+  bool get isInProgress => !isDone && completedLessons > 0;
 }
