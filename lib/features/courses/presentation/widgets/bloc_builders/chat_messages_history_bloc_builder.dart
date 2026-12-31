@@ -13,9 +13,7 @@ class ChatMessagesHistoryBlocBuilder extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocBuilder<CoursesCubit, CoursesState>(
       builder: (context, state) {
-        
         switch (state.chatState) {
-          
           case CoursesStates.loading:
             return Text('loading your old messages ...');
           case CoursesStates.success:
@@ -31,7 +29,7 @@ class ChatMessagesHistoryBlocBuilder extends StatelessWidget {
               ),
             );
           case CoursesStates.empty:
-            return Padding(
+          return Padding(
               padding: EdgeInsets.only(bottom: 15.h),
               child: Text(
                 'pick a course to generate',

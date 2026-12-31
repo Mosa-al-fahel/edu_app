@@ -66,7 +66,7 @@ class CoursesCubit extends Cubit<CoursesState> {
         _chatMessages[index] = message.copyWith(data.name);
         emit(
           state.copyWith(
-            promptState: CoursesStates.success,
+       
             chatState: CoursesStates.success,
             storedCourses: [..._courses, data],
           ),
